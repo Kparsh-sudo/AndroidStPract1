@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -38,11 +39,28 @@ class MainActivity : AppCompatActivity() {
         }
         cnfButton.setOnClickListener {
             when (nastrEdit.text.toString().toLowerCase()){
-                "good" -> textViewNast.text = "Ну вот и хорошо"
-                "bad" -> textViewNast.text = "Блин, жалко тебя"
-                "idk" -> textViewNast.text = "Ну определись тогда"
-                "normal" -> textViewNast.text = "Понял тебя, удачи"
-                else -> textViewNast.text = "Я не понял что ты написал"
+                "good" -> {
+                    textViewNast.text ="Ну вот и хорошо"
+                    imageButton.setImageResource(R.drawable.good)
+                }
+                "bad" -> {
+                    textViewNast.text = "Блин, жалко тебя"
+                    imageButton.setImageResource(R.drawable.bad)
+                }
+                "idk" -> {
+                    textViewNast.text ="Ну определись тогда"
+                    imageButton.setImageResource(R.drawable.idk)
+
+                }
+                "normal" -> {
+                    textViewNast.text ="Понял тебя, удачи"
+                    imageButton.setImageResource(R.drawable.normal)
+                }
+
+                else -> {
+                    textViewNast.text ="Я не понял что ты написал"
+                    imageButton.setImageResource(R.drawable.sim)
+                }
             }
         }
 
